@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Font Studio — Professional Typography Design Tool</title>
+
+<!-- Google Fonts — All 35+ Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Raleway:wght@100;200;300;400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Oswald:wght@200;300;400;500;600;700&family=Roboto:wght@100;300;400;500;700;900&family=Open+Sans:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,400&family=DM+Sans:wght@100;200;300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Nunito:wght@200;300;400;500;600;700;800;900&family=Josefin+Sans:wght@100;200;300;400;500;600;700&family=Cinzel:wght@400;500;600;700;800;900&family=Abril+Fatface&family=Bebas+Neue&family=Pacifico&family=Dancing+Script:wght@400;500;600;700&family=Righteous&family=Comfortaa:wght@300;400;500;600;700&family=Archivo:wght@100;200;300;400;500;600;700;800;900&family=Fraunces:ital,wght@0,100;0,300;0,400;0,700;0,900;1,400&family=Manrope:wght@200;300;400;500;600;700;800&family=Urbanist:wght@100;200;300;400;500;600;700;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&family=Cabinet+Grotesk:wght@100;200;300;400;500;600;700;800;900&family=Outfit:wght@100;200;300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&family=Fira+Code:wght@300;400;500;600;700&display=swap"/>
+
+<style>
+/* ================================================================
+   DESIGN TOKENS & THEME VARIABLES
+================================================================ */
+:root {
+  /* Dark Theme (default) */
+  --bg-primary:      #080b14;
+  --bg-secondary:    #0f1320;
+  --bg-tertiary:     #161b2e;
+  --bg-card:         #1a1f35;
+  --bg-card-hover:   #1f2540;
+  --bg-input:        #0f1320;
+  --border:          rgba(255,255,255,.07);
+  --border-focus:    rgba(108,99,255,.6);
+  --text-primary:    #f0f4ff;
+  --text-secondary:  #8892b0;
+  --text-muted:      #4a5568;
+  --accent:          #6c63ff;
+  --accent2:         #00d4ff;
+  --accent3:         #ff6b9d;
+  --accent-glow:     rgba(108,99,255,.35);
+  --glass:           rgba(255,255,255,.04);
+  --glass-border:    rgba(255,255,255,.08);
+  --shadow:          0 8px 40px rgba(0,0,0,.5);
+  --shadow-sm:       0 2px 12px rgba(0,0,0,.3);
+  --radius:          14px;
+  --radius-sm:       8px;
+  --radius-lg:       20px;
+  --transition:      .25s cubic-bezier(.4,0,.2,1);
+  --sidebar-width:   320px;
+  --header-height:   62px;
+}
+[data-theme="light"] {
+  --bg-primary:      #f0f2f8;
+  --bg-secondary:    #ffffff;
+  --bg-tertiary:     #f8f9ff;
+  --bg-card:         #ffffff;
+  --bg-card-hover:   #f5f7ff;
+  --bg-input:        #f0f2f8;
+  --border:          rgba(0,0,0,.08);
+  --border-focus:    rgba(108,99,255,.5);
+  --text-primary:    #0f172a;
+  --text-secondary:  #475569;
+  --text-muted:      #94a3b8;
+  --accent:          #6c63ff;
+  --accent2:         #0891b2;
+  --accent3:         #e11d78;
+  --accent-glow:     rgba(108,99,255,.2);
+  --glass:           rgba(255,255,255,.7);
+  --glass-border:    rgba(0,0,0,.06);
+  --shadow:          0 8px 40px rgba(100,116,139,.15);
+  --shadow-sm:       0 2px 12px rgba(100,116,139,.1);
+}
+
+/* ================================================================
+   RESET & BASE
+================================================================ */
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size:16px; scroll-behavior:smooth; }
+body {
+  font-family:'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background var(--transition), color var(--transition);
+}
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius:99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+input, select, textarea { font-family:'Inter',sans-serif; }
+button { cursor:pointer; font-family:'Inter',sans-serif; border:none; outline:none; }
+a { text-decoration:none; color:inherit; }
+
+/* ================================================================
+   ANIMATED BACKGROUND ORBS
+================================================================ */
+.bg-orbs { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.orb {
+  position:absolute; border-radius:50%;
+  filter: blur(120px); opacity:.12;
+  animation: orbFloat 15s ease-in-out infinite alternate;
+}
+.orb-1 { width:600px; height:600px; background:var(--accent); top:-200px; left:-200px; animation-delay:0s; }
+.orb-2 { width:500px; height:500px; background:var(--accent2); bottom:-200px; right:-200px; animation-delay:-5s; }
+.orb-3 { width:400px; height:400px; background:var(--accent3); top:50%; left:50%; transform:translate(-50%,-50%); animation-delay:-10s; }
+@keyframes orbFloat {
+  from { transform:translate(0,0) scale(1); }
+  to   { transform:translate(40px,30px) scale(1.1); }
+}
+.orb-3 { animation-name:orbFloat3; }
+@keyframes orbFloat3 {
+  from { transform:translate(-50%,-50%) scale(1); }
+  to   { transform:translate(calc(-50% + 30px),calc(-50% + 20px)) scale(1.1); }
+}
+
+/* ================================================================
+   HEADER / TOPBAR
+================================================================ */
+#header {
+  height: var(--header-height);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 200;
+  backdrop-filter: blur(20px);
+}
+.header-brand {
+  display:flex; align-items:center; gap:10px;
+}
+.brand-icon {
+  width:38px; height:38px; border-radius:10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; font-weight:900; color:#fff;
+  box-shadow: 0 4px 16px var(--accent-glow);
+  position:relative; overflow:hidden;
+}
+.brand-icon::after {
+  content:''; position:absolute; inset:-2px;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,.2));
+  border-radius:10px;
+}
+.brand-text { font-size:1.1rem; font-weight:800; }
+.brand-text span { background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.brand-badge {
+  font-size:.62rem; font-weight:700; padding:2px 8px; border-radius:99px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff; letter-spacing:.06em;
+}
+.header-nav { display:flex; align-items:center; gap:8px; }
+.nav-btn {
+  padding:7px 16px; border-radius:var(--radius-sm);
+  font-size:.8rem; font-weight:600;
+  background:var(--glass); border:1px solid var(--glass-border);
+  color:var(--text-secondary);
+  transition:all var(--transition); cursor:pointer;
+}
+.nav-btn:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+.nav-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); box-shadow:0 4px 16px var(--accent-glow); }
+.btn-icon {
+  width:36px; height:36px; border-radius:var(--radius-sm);
+  background:var(--glass); border:1px solid var(--glass-border);
+  color:var(--text-secondary); display:flex; align-items:center; justify-content:center;
+  font-size:1rem; transition:all var(--transition);
+}
+.btn-icon:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+.header-right { display:flex; align-items:center; gap:8px; }
+
+/* ================================================================
+   MAIN LAYOUT
+================================================================ */
+#app-body {
+  display:flex; flex:1; overflow:hidden; position:relative; z-index:1;
+}
+
+/* ================================================================
+   SIDEBAR — Controls Panel
+================================================================ */
+#sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width var(--transition), transform var(--transition);
+}
+#sidebar-scroll {
+  flex:1; overflow-y:auto; padding:16px;
+  display:flex; flex-direction:column; gap:14px;
+}
+
+/* Sidebar Section Tabs */
+#sidebar-tabs {
+  display:flex; border-bottom:1px solid var(--border);
+  background:var(--bg-primary); flex-shrink:0;
+  overflow-x:auto; scrollbar-width:none;
+}
+#sidebar-tabs::-webkit-scrollbar { display:none; }
+.s-tab {
+  flex:1; min-width:0; padding:11px 6px;
+  font-size:.68rem; font-weight:700; text-align:center;
+  color:var(--text-muted); cursor:pointer; white-space:nowrap;
+  border-bottom:2px solid transparent;
+  transition:all var(--transition); letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.s-tab:hover { color:var(--text-secondary); }
+.s-tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+
+/* Control Cards */
+.ctrl-card {
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  transition:all var(--transition);
+}
+.ctrl-card:hover { border-color:rgba(108,99,255,.3); }
+.ctrl-card-title {
+  font-size:.72rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.1em; color:var(--text-muted); margin-bottom:14px;
+  display:flex; align-items:center; gap:7px;
+}
+.ctrl-card-title .icon {
+  width:22px; height:22px; border-radius:6px;
+  background:rgba(108,99,255,.15); display:flex; align-items:center;
+  justify-content:center; font-size:.75rem; color:var(--accent);
+}
+
+/* Sliders */
+.ctrl-group { margin-bottom:14px; }
+.ctrl-group:last-child { margin-bottom:0; }
+.ctrl-label {
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:.78rem; font-weight:500; color:var(--text-secondary);
+  margin-bottom:7px;
+}
+.ctrl-value {
+  font-size:.75rem; font-weight:700; color:var(--accent);
+  background:rgba(108,99,255,.12); padding:2px 8px; border-radius:99px;
+  font-family:'JetBrains Mono',monospace;
+}
+input[type="range"] {
+  width:100%; height:4px; border-radius:99px; outline:none; cursor:pointer;
+  -webkit-appearance:none; appearance:none;
+  background:linear-gradient(90deg, var(--accent) var(--pct,50%), var(--border) var(--pct,50%));
+  transition:background var(--transition);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance:none; width:16px; height:16px; border-radius:50%;
+  background:var(--accent); cursor:pointer;
+  box-shadow:0 0 0 3px var(--bg-card), 0 0 0 5px var(--accent);
+  transition:transform var(--transition);
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform:scale(1.2); }
+
+/* Selects */
+select.ctrl-select {
+  width:100%; padding:9px 12px;
+  background:var(--bg-input); border:1.5px solid var(--border);
+  color:var(--text-primary); border-radius:var(--radius-sm);
+  font-size:.82rem; font-weight:500;
+  appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238892b0' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 10px center;
+  padding-right:30px; cursor:pointer; outline:none;
+  transition:border-color var(--transition), box-shadow var(--transition);
+}
+select.ctrl-select:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow); }
+select.ctrl-select option { background:var(--bg-card); color:var(--text-primary); }
+
+/* Toggle Button Groups */
+.btn-group {
+  display:flex; gap:4px; flex-wrap:wrap;
+}
+.btn-toggle {
+  flex:1; min-width:0; padding:7px 8px;
+  background:var(--bg-input); border:1.5px solid var(--border);
+  color:var(--text-secondary); border-radius:var(--radius-sm);
+  font-size:.75rem; font-weight:600; cursor:pointer;
+  transition:all var(--transition); text-align:center;
+}
+.btn-toggle:hover { border-color:var(--accent); color:var(--accent); }
+.btn-toggle.active {
+  background:var(--accent); border-color:var(--accent);
+  color:#fff; box-shadow:0 4px 12px var(--accent-glow);
+}
+
+/* Color Pickers */
+.color-row {
+  display:flex; align-items:center; gap:10px; margin-bottom:10px;
+}
+.color-row:last-child { margin-bottom:0; }
+.color-label { flex:1; font-size:.8rem; color:var(--text-secondary); font-weight:500; }
+.color-preview-wrap {
+  display:flex; align-items:center; gap:6px;
+}
+.color-hex {
+  font-size:.72rem; font-family:'JetBrains Mono',monospace;
+  color:var(--text-muted); min-width:60px;
+}
+input[type="color"] {
+  width:34px; height:34px; border-radius:50%;
+  border:2px solid var(--border); cursor:pointer;
+  padding:2px; background:transparent;
+}
+input[type="color"]::-webkit-color-swatch-wrapper { padding:0; border-radius:50%; }
+input[type="color"]::-webkit-color-swatch { border-radius:50%; border:none; }
+
+/* Font Cards in Library */
+.font-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:8px;
+}
+.font-card {
+  background:var(--bg-input); border:1.5px solid var(--border);
+  border-radius:var(--radius-sm); padding:12px 10px;
+  cursor:pointer; transition:all var(--transition);
+  text-align:center;
+}
+.font-card:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 8px 20px var(--accent-glow); }
+.font-card.active { border-color:var(--accent); background:rgba(108,99,255,.1); box-shadow:0 4px 16px var(--accent-glow); }
+.font-card-name { font-size:.72rem; font-weight:600; color:var(--text-secondary); margin-bottom:4px; }
+.font-card-preview { font-size:1.2rem; color:var(--text-primary); line-height:1.2; }
+.font-cat-label {
+  font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em;
+  color:var(--text-muted); padding:8px 0 4px; display:block;
+}
+.font-search {
+  width:100%; padding:9px 12px;
+  background:var(--bg-input); border:1.5px solid var(--border);
+  color:var(--text-primary); border-radius:var(--radius-sm);
+  font-size:.82rem; outline:none; margin-bottom:12px;
+  transition:border-color var(--transition), box-shadow var(--transition);
+}
+.font-search:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow); }
+.font-search::placeholder { color:var(--text-muted); }
+
+/* Preset Cards */
+.preset-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.preset-card {
+  background:var(--bg-input); border:1.5px solid var(--border);
+  border-radius:var(--radius-sm); padding:14px 10px;
+  cursor:pointer; transition:all var(--transition); text-align:center;
+  position:relative; overflow:hidden;
+}
+.preset-card::before {
+  content:''; position:absolute; inset:0;
+  background:var(--preset-gradient, linear-gradient(135deg, var(--accent), var(--accent2)));
+  opacity:0; transition:opacity var(--transition);
+}
+.preset-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+.preset-card:hover::before { opacity:.08; }
+.preset-card.active { border-color:var(--accent); }
+.preset-card.active::before { opacity:.12; }
+.preset-name { font-size:.78rem; font-weight:700; color:var(--text-primary); margin-bottom:4px; position:relative; z-index:1; }
+.preset-desc { font-size:.68rem; color:var(--text-muted); position:relative; z-index:1; line-height:1.4; }
+
+/* Pairing Cards */
+.pairing-card {
+  background:var(--bg-input); border:1.5px solid var(--border);
+  border-radius:var(--radius-sm); padding:14px;
+  cursor:pointer; transition:all var(--transition); margin-bottom:8px;
+}
+.pairing-card:hover { border-color:var(--accent); }
+.pairing-card.active { border-color:var(--accent); background:rgba(108,99,255,.08); }
+.pairing-heading { font-size:1.2rem; font-weight:700; color:var(--text-primary); line-height:1.2; margin-bottom:4px; }
+.pairing-body { font-size:.78rem; color:var(--text-secondary); line-height:1.5; }
+.pairing-info { display:flex; justify-content:space-between; margin-top:8px; }
+.pairing-tag {
+  font-size:.65rem; font-weight:600; padding:2px 8px; border-radius:99px;
+  background:rgba(108,99,255,.12); color:var(--accent); border:1px solid rgba(108,99,255,.25);
+}
+
+/* Save / Favorites */
+.fav-card {
+  background:var(--bg-input); border:1.5px solid var(--border);
+  border-radius:var(--radius-sm); padding:12px; margin-bottom:8px;
+  display:flex; align-items:center; gap:10px; cursor:pointer;
+  transition:all var(--transition);
+}
+.fav-card:hover { border-color:var(--accent); }
+.fav-preview { flex:1; min-width:0; }
+.fav-name { font-size:.8rem; font-weight:600; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fav-meta { font-size:.68rem; color:var(--text-muted); }
+.fav-del { font-size:1rem; color:var(--text-muted); transition:color var(--transition); }
+.fav-del:hover { color:#ef4444; }
+
+/* ================================================================
+   MAIN CONTENT AREA
+================================================================ */
+#main-content {
+  flex:1; display:flex; flex-direction:column; overflow:hidden;
+}
+
+/* Preview Controls Bar */
+#preview-bar {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 20px; background:var(--bg-secondary);
+  border-bottom:1px solid var(--border); flex-shrink:0; gap:12px; flex-wrap:wrap;
+}
+.preview-bar-left { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.preview-bar-right { display:flex; align-items:center; gap:8px; }
+
+/* Showcase Mode Tabs */
+.showcase-tab {
+  padding:6px 14px; border-radius:99px;
+  font-size:.72rem; font-weight:700;
+  background:var(--glass); border:1px solid var(--glass-border);
+  color:var(--text-secondary); cursor:pointer; transition:all var(--transition);
+  white-space:nowrap; letter-spacing:.04em; text-transform:uppercase;
+}
+.showcase-tab:hover { border-color:var(--accent); color:var(--accent); }
+.showcase-tab.active {
+  background:var(--accent); border-color:var(--accent); color:#fff;
+  box-shadow:0 4px 12px var(--accent-glow);
+}
+
+/* Preview Text Input */
+.preview-text-input {
+  flex:1; min-width:200px; max-width:360px;
+  padding:8px 14px; background:var(--bg-input);
+  border:1.5px solid var(--border); color:var(--text-primary);
+  border-radius:var(--radius-sm); font-size:.85rem; outline:none;
+  transition:border-color var(--transition), box-shadow var(--transition);
+}
+.preview-text-input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow); }
+
+/* Main Action Buttons */
+.btn-main {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:8px 18px; border-radius:var(--radius-sm);
+  font-size:.8rem; font-weight:700; cursor:pointer;
+  transition:all var(--transition); border:none;
+}
+.btn-primary { background:linear-gradient(135deg,var(--accent),#8b5cf6); color:#fff; box-shadow:0 4px 16px var(--accent-glow); }
+.btn-primary:hover { transform:translateY(-2px); filter:brightness(1.1); }
+.btn-outline { background:var(--glass); border:1px solid var(--glass-border); color:var(--text-secondary); }
+.btn-outline:hover { border-color:var(--accent); color:var(--accent); }
+.btn-success { background:linear-gradient(135deg,#22c55e,#16a34a); color:#fff; }
+.btn-success:hover { transform:translateY(-2px); filter:brightness(1.1); }
+
+/* ================================================================
+   PREVIEW CANVAS AREA
+================================================================ */
+#preview-canvas {
+  flex:1; overflow-y:auto; padding:24px; background:var(--bg-primary);
+  display:flex; flex-direction:column; gap:24px; align-items:center;
+}
+
+/* ---- SHOWCASE DISPLAYS ---- */
+.showcase-wrap {
+  width:100%; max-width:900px;
+  display:flex; flex-direction:column; gap:20px;
+}
+
+/* Live Preview Main */
+.preview-main {
+  background:var(--preview-bg, #ffffff);
+  border-radius:var(--radius-lg); overflow:hidden;
+  box-shadow:var(--shadow); min-height:300px;
+  display:flex; align-items:center; justify-content:center;
+  padding:48px; position:relative; transition:all var(--transition);
+  border:1px solid var(--border);
+}
+.preview-main-text {
+  text-align:center; max-width:100%;
+  word-break:break-word; white-space:pre-wrap;
+  transition:all var(--transition);
+}
+.preview-edit-hint {
+  position:absolute; bottom:12px; right:16px;
+  font-size:.68rem; color:rgba(150,150,150,.5);
+  font-family:'JetBrains Mono',monospace; pointer-events:none;
+}
+
+/* Editable preview text */
+.preview-main-text[contenteditable="true"] {
+  outline:none; cursor:text;
+  min-width:200px; padding:8px; border-radius:8px;
+}
+.preview-main-text[contenteditable="true"]:focus {
+  background:rgba(108,99,255,.05);
+}
+
+/* ---- HERO MOCKUP ---- */
+.hero-mockup {
+  background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#312e81 100%);
+  border-radius:var(--radius-lg); overflow:hidden;
+  padding:60px 48px; position:relative; min-height:360px;
+  display:flex; align-items:center; box-shadow:var(--shadow);
+  border:1px solid var(--border);
+}
+.hero-mockup::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 70% 50%, rgba(108,99,255,.3), transparent 60%);
+}
+.hero-mockup-badge {
+  display:inline-block; padding:5px 14px; border-radius:99px;
+  background:rgba(108,99,255,.25); border:1px solid rgba(108,99,255,.4);
+  font-size:.72rem; font-weight:600; color:#a78bfa; margin-bottom:18px;
+  letter-spacing:.08em; font-family:'Inter',sans-serif;
+}
+.hero-mockup-sub {
+  font-size:.9rem; font-family:'Inter',sans-serif;
+  color:rgba(255,255,255,.6); margin-top:14px; line-height:1.6; max-width:500px;
+}
+.hero-mockup-btn {
+  display:inline-flex; align-items:center; gap:8px;
+  margin-top:24px; padding:12px 28px; border-radius:99px;
+  background:linear-gradient(135deg,#6c63ff,#00d4ff); color:#fff;
+  font-size:.85rem; font-weight:700; font-family:'Inter',sans-serif;
+  border:none; cursor:pointer; box-shadow:0 4px 20px rgba(108,99,255,.4);
+}
+
+/* ---- BUSINESS CARD ---- */
+.bizcard-mockup {
+  width:100%; max-width:680px; margin:0 auto;
+  display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;
+}
+.bizcard {
+  flex:1; min-width:280px; aspect-ratio:1.75/1;
+  border-radius:14px; padding:30px; display:flex;
+  flex-direction:column; justify-content:space-between;
+  position:relative; overflow:hidden;
+  box-shadow:var(--shadow); transition:all var(--transition);
+}
+.bizcard-front { background:linear-gradient(135deg,#1e1b4b,#312e81); color:#fff; }
+.bizcard-back  { background:var(--accent); color:#fff; }
+.bizcard:hover { transform:translateY(-4px) rotate(-1deg); }
+.bizcard-name  { font-size:1.3rem; font-weight:700; line-height:1.2; }
+.bizcard-role  { font-size:.75rem; opacity:.7; margin-top:4px; font-family:'Inter',sans-serif; }
+.bizcard-contact { font-size:.72rem; opacity:.8; font-family:'Inter',sans-serif; line-height:1.8; }
+.bizcard-logo {
+  width:40px; height:40px; border-radius:10px;
+  background:rgba(255,255,255,.2); display:flex; align-items:center;
+  justify-content:center; font-size:1.2rem; font-family:'Inter',sans-serif;
+  font-weight:900;
+}
+.bizcard-tagline { font-size:.78rem; opacity:.85; font-family:'Inter',sans-serif; font-style:italic; }
+
+/* ---- POSTER ---- */
+.poster-mockup {
+  max-width:500px; margin:0 auto; aspect-ratio:2/3;
+  border-radius:var(--radius-lg); overflow:hidden;
+  background:linear-gradient(160deg,#0f172a 0%,#1e293b 100%);
+  padding:48px 36px; display:flex; flex-direction:column;
+  justify-content:flex-end; position:relative;
+  box-shadow:var(--shadow); border:1px solid var(--border);
+  width:100%;
+}
+.poster-mockup::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 30% 20%, rgba(108,99,255,.4), transparent 50%),
+             radial-gradient(ellipse at 80% 80%, rgba(0,212,255,.2), transparent 50%);
+}
+.poster-line { height:3px; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:99px; margin-bottom:20px; position:relative; z-index:1; }
+.poster-sub { font-size:.78rem; color:rgba(255,255,255,.5); font-family:'Inter',sans-serif; margin-top:12px; letter-spacing:.15em; text-transform:uppercase; position:relative; z-index:1; }
+.poster-date { font-size:.72rem; color:rgba(255,255,255,.35); font-family:'JetBrains Mono',monospace; position:absolute; top:24px; right:24px; z-index:1; }
+
+/* ---- SOCIAL POST ---- */
+.social-mockup {
+  max-width:480px; margin:0 auto; aspect-ratio:1/1;
+  border-radius:var(--radius-lg); overflow:hidden; position:relative;
+  box-shadow:var(--shadow); width:100%; display:flex;
+  align-items:center; justify-content:center;
+  background:linear-gradient(135deg,#1e1b4b 0%,#0f172a 100%);
+  border:1px solid var(--border);
+}
+.social-mockup-inner { text-align:center; padding:32px; position:relative; z-index:1; }
+.social-mockup::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 50%, rgba(108,99,255,.25), transparent 60%);
+}
+.social-hash { font-size:.78rem; color:rgba(108,99,255,.8); font-family:'Inter',sans-serif; margin-top:14px; font-weight:600; }
+.social-handle { font-size:.7rem; color:rgba(255,255,255,.3); font-family:'JetBrains Mono',monospace; margin-top:6px; }
+
+/* ---- LOGO MOCKUP ---- */
+.logo-mockup {
+  background:var(--bg-card); border-radius:var(--radius-lg);
+  padding:40px; display:flex; align-items:center; justify-content:center;
+  gap:32px; flex-wrap:wrap; box-shadow:var(--shadow);
+  border:1px solid var(--border);
+}
+.logo-item {
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+}
+.logo-bg {
+  width:200px; height:120px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center; padding:20px;
+  font-weight:900; letter-spacing:-.02em; transition:all var(--transition);
+}
+.logo-bg-dark  { background:#0f172a; }
+.logo-bg-light { background:#ffffff; box-shadow:0 4px 16px rgba(0,0,0,.1); }
+.logo-bg-accent{ background:linear-gradient(135deg,var(--accent),var(--accent2)); }
+.logo-label { font-size:.65rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.1em; }
+
+/* ================================================================
+   CSS PANEL (Copy CSS)
+================================================================ */
+#css-panel {
+  max-width:900px; width:100%;
+  background:var(--bg-card); border-radius:var(--radius); border:1px solid var(--border);
+  overflow:hidden;
+}
+.css-panel-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 16px; border-bottom:1px solid var(--border);
+}
+.css-panel-title { font-size:.82rem; font-weight:700; color:var(--text-primary); display:flex; align-items:center; gap:8px; }
+.css-code {
+  padding:16px; font-family:'JetBrains Mono','Fira Code',monospace;
+  font-size:.78rem; color:#a78bfa; line-height:1.8; overflow-x:auto;
+  white-space:pre; background:var(--bg-primary); max-height:200px; overflow-y:auto;
+}
+.css-code .kw  { color:#60a5fa; }
+.css-code .str { color:#34d399; }
+.css-code .val { color:#f9a8d4; }
+
+/* ================================================================
+   FONT COMPARISON MODE
+================================================================ */
+#compare-panel {
+  max-width:900px; width:100%;
+}
+.compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.compare-card {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius); overflow:hidden; transition:all var(--transition);
+}
+.compare-card:hover { border-color:var(--accent); }
+.compare-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px; border-bottom:1px solid var(--border);
+  background:var(--bg-tertiary);
+}
+.compare-font-name { font-size:.82rem; font-weight:700; color:var(--accent); }
+.compare-body { padding:24px; }
+
+/* ================================================================
+   INSPIRATION SECTION
+================================================================ */
+#inspiration-panel {
+  max-width:900px; width:100%;
+}
+.inspo-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:16px; }
+.inspo-card {
+  border-radius:var(--radius); overflow:hidden; cursor:pointer;
+  transition:all var(--transition); border:1px solid var(--border);
+}
+.inspo-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+.inspo-preview {
+  height:160px; display:flex; align-items:center; justify-content:center;
+  padding:20px; text-align:center;
+}
+.inspo-meta {
+  padding:12px 14px; background:var(--bg-card); border-top:1px solid var(--border);
+}
+.inspo-fonts { font-size:.72rem; color:var(--text-muted); margin-top:3px; }
+
+/* ================================================================
+   GRADIENT BUILDER
+================================================================ */
+.gradient-preview {
+  height:60px; border-radius:var(--radius-sm);
+  margin-bottom:12px; transition:all var(--transition);
+  border:1px solid var(--border);
+}
+.gradient-stops { display:flex; gap:8px; }
+.gradient-stop { flex:1; display:flex; flex-direction:column; gap:5px; }
+.gradient-stop label { font-size:.68rem; color:var(--text-muted); }
+
+/* ================================================================
+   TOASTS & NOTIFICATIONS
+================================================================ */
+#toast-container {
+  position:fixed; bottom:24px; right:24px;
+  display:flex; flex-direction:column; gap:8px;
+  z-index:9999; pointer-events:none;
+}
+.toast {
+  padding:12px 20px; border-radius:var(--radius-sm);
+  background:var(--bg-card); border:1px solid var(--border);
+  color:var(--text-primary); font-size:.82rem; font-weight:500;
+  box-shadow:var(--shadow); display:flex; align-items:center; gap:8px;
+  animation:toastIn .3s ease; min-width:220px;
+  pointer-events:all;
+}
+.toast.success { border-color:#22c55e; }
+.toast.success .toast-icon { color:#22c55e; }
+.toast.error { border-color:#ef4444; }
+.toast.error .toast-icon { color:#ef4444; }
+@keyframes toastIn {
+  from { opacity:0; transform:translateX(20px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+
+/* ================================================================
+   STATS BAR (Footer-like info bar)
+================================================================ */
+#stats-bar {
+  background:var(--bg-secondary); border-top:1px solid var(--border);
+  padding:6px 20px; display:flex; align-items:center; gap:20px;
+  flex-shrink:0; font-size:.68rem; color:var(--text-muted);
+  font-family:'JetBrains Mono',monospace;
+}
+.stat-item { display:flex; align-items:center; gap:5px; }
+.stat-dot { width:6px; height:6px; border-radius:50%; background:var(--accent); }
+.stat-val { color:var(--text-secondary); font-weight:600; }
+
+/* ================================================================
+   RANDOM GENERATE BTN — Special Style
+================================================================ */
+.btn-random {
+  background:linear-gradient(135deg,var(--accent3),var(--accent));
+  color:#fff; border:none; box-shadow:0 4px 16px rgba(255,107,157,.3);
+}
+.btn-random:hover { transform:translateY(-2px); filter:brightness(1.1); box-shadow:0 8px 24px rgba(255,107,157,.4); }
+
+/* Shake animation for random button */
+@keyframes shake {
+  0%,100%{transform:translateX(0);}
+  25%{transform:translateX(-4px) rotate(-2deg);}
+  75%{transform:translateX(4px) rotate(2deg);}
+}
+.shake { animation:shake .4s ease; }
+
+/* ================================================================
+   HISTORY CHIPS
+================================================================ */
+.history-list { display:flex; flex-direction:column; gap:6px; }
+.history-chip {
+  display:flex; align-items:center; gap:8px;
+  padding:8px 12px; border-radius:var(--radius-sm);
+  background:var(--bg-input); border:1px solid var(--border);
+  cursor:pointer; transition:all var(--transition);
+}
+.history-chip:hover { border-color:var(--accent); }
+.history-chip-preview { font-size:1rem; font-weight:600; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.history-chip-time { font-size:.65rem; color:var(--text-muted); font-family:'JetBrains Mono',monospace; }
+
+/* ================================================================
+   SCROLLABLE SECTION PANEL (editor-section hide/show)
+================================================================ */
+.sidebar-panel { display:none; }
+.sidebar-panel.active { display:block; }
+
+/* ================================================================
+   RESPONSIVE — MOBILE
+================================================================ */
+@media(max-width:768px) {
+  :root { --sidebar-width:100%; }
+  #app-body { flex-direction:column; }
+  #sidebar { width:100%; border-right:none; border-bottom:1px solid var(--border); max-height:45vh; }
+  #main-content { flex:1; min-height:0; }
+  .compare-grid { grid-template-columns:1fr; }
+  .hero-mockup { padding:30px 20px; }
+  .bizcard-mockup { flex-direction:column; }
+  .logo-mockup { flex-direction:column; }
+  .preview-bar-left { width:100%; }
+  .preview-text-input { max-width:100%; }
+  #preview-bar { flex-direction:column; align-items:flex-start; }
+}
+
+/* ================================================================
+   MISC UTILITIES
+================================================================ */
+.hidden { display:none !important; }
+.divider { height:1px; background:var(--border); margin:4px 0; }
+.badge {
+  display:inline-flex; align-items:center; gap:4px;
+  padding:2px 8px; border-radius:99px; font-size:.65rem; font-weight:700;
+}
+.badge-accent { background:rgba(108,99,255,.15); color:var(--accent); border:1px solid rgba(108,99,255,.25); }
+.badge-success { background:rgba(34,197,94,.12); color:#22c55e; border:1px solid rgba(34,197,94,.25); }
+.section-fade {
+  animation:secFade .35s ease;
+}
+@keyframes secFade {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* Glow pulse on preview box */
+@keyframes glowPulse {
+  0%,100% { box-shadow:0 0 30px rgba(108,99,255,.1); }
+  50%     { box-shadow:0 0 50px rgba(108,99,255,.3); }
+}
+.preview-main { animation:glowPulse 4s ease-in-out infinite; }
+
+/* Tooltip */
+[data-tip] { position:relative; }
+[data-tip]::after {
+  content:attr(data-tip); position:absolute; bottom:calc(100% + 8px); left:50%;
+  transform:translateX(-50%); background:var(--bg-card); color:var(--text-primary);
+  font-size:.68rem; padding:5px 10px; border-radius:6px; white-space:nowrap;
+  border:1px solid var(--border); opacity:0; pointer-events:none;
+  transition:opacity .2s; z-index:999;
+}
+[data-tip]:hover::after { opacity:1; }
+</style>
+</head>
+<body>
+
+<!-- Background Orbs -->
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ================================================================
+     HEADER
+================================================================ -->
+<header id="header">
+  <div class="header-brand">
+    <div class="brand-icon">F</div>
+    <div>
+      <div class="brand-text"><span>Font</span> Studio</div>
+    </div>
+    <div class="brand-badge">PRO</div>
+  </div>
+
+  <nav class="header-nav" id="main-nav">
+    <button class="nav-btn active" data-view="preview">✦ Preview</button>
+    <button class="nav-btn" data-view="compare">⇆ Compare</button>
+    <button class="nav-btn" data-view="inspiration">✦ Inspiration</button>
+    <button class="nav-btn" data-view="css">{ } CSS</button>
+  </nav>
+
+  <div class="header-right">
+    <button class="btn-icon" id="btn-random" data-tip="Random Font" title="Random Font">🎲</button>
+    <button class="btn-icon" id="btn-save-fav" data-tip="Save Favorite" title="Save Favorite">⭐</button>
+    <button class="btn-icon" id="btn-share" data-tip="Copy CSS" title="Copy CSS">📋</button>
+    <button class="btn-icon" id="btn-download-png" data-tip="Download PNG" title="Download PNG">⬇</button>
+    <button class="btn-icon" id="btn-theme" data-tip="Toggle Theme" title="Toggle Theme" style="font-size:1.1rem;">🌙</button>
+  </div>
+</header>
+
+<!-- ================================================================
+     APP BODY
+================================================================ -->
+<div id="app-body">
+
+  <!-- ============================================================
+       SIDEBAR — CONTROLS
+  ============================================================ -->
+  <aside id="sidebar">
+    <!-- Sidebar Section Tabs -->
+    <div id="sidebar-tabs">
+      <div class="s-tab active" data-panel="fonts">Fonts</div>
+      <div class="s-tab" data-panel="type">Type</div>
+      <div class="s-tab" data-panel="color">Color</div>
+      <div class="s-tab" data-panel="presets">Presets</div>
+      <div class="s-tab" data-panel="pairs">Pairs</div>
+      <div class="s-tab" data-panel="saved">Saved</div>
+    </div>
+
+    <div id="sidebar-scroll">
+
+      <!-- ====================== FONTS PANEL ====================== -->
+      <div class="sidebar-panel active" id="panel-fonts">
+        <input type="text" class="font-search" id="font-search" placeholder="🔍  Search fonts..."/>
+        <div id="font-library"></div>
+      </div>
+
+      <!-- ====================== TYPOGRAPHY PANEL ====================== -->
+      <div class="sidebar-panel" id="panel-type">
+        <!-- Font Size -->
+        <div class="ctrl-card">
+          <div class="ctrl-card-title"><span class="icon">Aa</span> Size & Spacing</div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Font Size</span><span class="ctrl-value" id="val-size">64px</span></div>
+            <input type="range" id="ctrl-size" min="12" max="200" value="64" step="2"/>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Letter Spacing</span><span class="ctrl-value" id="val-spacing">0px</span></div>
+            <input type="range" id="ctrl-spacing" min="-5" max="30" value="0" step="0.5"/>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Line Height</span><span class="ctrl-value" id="val-lineheight">1.2</span></div>
+            <input type="range" id="ctrl-lineheight" min="0.8" max="3" value="1.2" step="0.1"/>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Word Spacing</span><span class="ctrl-value" id="val-wordspacing">0px</span></div>
+            <input type="range" id="ctrl-wordspacing" min="-5" max="30" value="0" step="1"/>
+          </div>
+        </div>
+
+        <!-- Font Weight -->
+        <div class="ctrl-card">
+          <div class="ctrl-card-title"><span class="icon">W</span> Font Weight</div>
+          <div class="btn-group" id="weight-group">
+            <button class="btn-toggle" data-val="100">Thin</button>
+            <button class="btn-toggle" data-val="300">Light</button>
+            <button class="btn-toggle active" data-val="400">Regular</button>
+            <button class="btn-toggle" data-val="500">Medium</button>
+            <button class="btn-toggle" data-val="600">SemiBold</button>
+            <button class="btn-toggle" data-val="700">Bold</button>
+            <button class="btn-toggle" data-val="800">ExtraBold</button>
+            <button class="btn-toggle" data-val="900">Black</button>
+          </div>
+        </div>
+
+        <!-- Text Transform -->
+        <div class="ctrl-card">
+          <div class="ctrl-card-title"><span class="icon">Tt</span> Transform & Style</div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Text Transform</span></div>
+            <div class="btn-group" id="transform-group">
+              <button class="btn-toggle active" data-val="none">None</button>
+              <button class="btn-toggle" data-val="uppercase">UPPER</button>
+              <button class="btn-toggle" data-val="lowercase">lower</button>
+              <button class="btn-toggle" data-val="capitalize">Capitalize</button>
+            </div>
+          </div>
+          <div class="ctrl-group" style="margin-top:12px;">
+            <div class="ctrl-label"><span>Text Align</span></div>
+            <div class="btn-group" id="align-group">
+              <button class="btn-toggle" data-val="left">◀ Left</button>
+              <button class="btn-toggle active" data-val="center">Center</button>
+              <button class="btn-toggle" data-val="right">Right ▶</button>
+            </div>
+          </div>
+          <div class="ctrl-group" style="margin-top:12px;">
+            <div class="ctrl-label"><span>Font Style</span></div>
+            <div class="btn-group" id="style-group">
+              <button class="btn-toggle active" data-val="normal">Normal</button>
+              <button class="btn-toggle" data-val="italic"><em>Italic</em></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Decoration -->
+        <div class="ctrl-card">
+          <div class="ctrl-card-title"><span class="icon">_</span> Decoration</div>
+          <div class="btn-group" id="decoration-group">
+            <button class="btn-toggle active" data-val="none">None</button>
+            <button class="btn-toggle" data-val="underline">Underline</button>
+            <button class="btn-toggle" data-val="line-through">Strike</button>
+            <button class="btn-toggle" data-val="overline">Overline</button>
+          </div>
+        </div>
+
+        <!-- Opacity / Text Shadow -->
+        <div class="ctrl-card">
+          <div class="ctrl-card-title"><span class="icon">◎</span> Effects</div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Opacity</span><span class="ctrl-value" id="val-opacity">100%</span></div>
+            <input type="range" id="ctrl-opacity" min="10" max="100" value="100" step="5"/>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Text Shadow Blur</span><span class="ctrl-value" id="val-shadow">0px</span></div>
+            <input type="range" id="ctrl-shadow" min="0" max="40" value="0" step="1"/>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Shadow Spread</span><span class="ctrl-value" id="val-shadow-spread">0px</span></div>
+            <input type="range" id="ctrl-shadow-spread" min="0" max="30" value="0" step="1"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================== COLOR PANEL ====================== -->
+      <div class="sidebar-panel" id="panel-color">
+        <div class="ctrl-card">
+          <div class="ctrl-card-title"><span class="icon">🎨</span> Text & Background</div>
+          <div class="color-row">
+            <span class="color-label">Text Color</span>
+            <div class="color-preview-wrap">
+              <span class="color-hex" id="hex-text">#1e293b</span>
+              <input type="color" id="color-text" value="#1e293b"/>
+            </div>
+          </div>
+          <div class="color-row">
+            <span class="color-label">Background</span>
+            <div class="color-preview-wrap">
+              <span class="color-hex" id="hex-bg">#ffffff</span>
+              <input type="color" id="color-bg" value="#ffffff"/>
+            </div>
+          </div>
+          <div class="color-row">
+            <span class="color-label">Shadow Color</span>
+            <div class="color-preview-wrap">
+              <span class="color-hex" id="hex-shadow">#6c63ff</span>
+              <input type="color" id="color-shadow" value="#6c63ff"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Color Palettes -->
+        <div class="ctrl-card">
+          <div class="ctrl-card-title"><span class="icon">🖌</span> Quick Palettes</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button class="btn-toggle" style="flex:none;padding:5px 10px;font-size:.72rem;" onclick="applyPalette('#ffffff','#0f172a')">⬜ White</button>
+            <button class="btn-toggle" style="flex:none;padding:5px 10px;font-size:.72rem;" onclick="applyPalette('#0f172a','#f0f4ff')">⬛ Dark</button>
+            <button class="btn-toggle" style="flex:none;padding:5px 10px;font-size:.72rem;" onclick="applyPalette('#fef3c7','#92400e')">🟡 Warm</button>
+            <button class="btn-toggle" style="flex:none;padding:5px 10px;font-size:.72rem;" onclick="applyPalette('#ecfdf5','#065f46')">🟢 Fresh</button>
+            <button class="btn-toggle" style="flex:none;padding:5px 10px;font-size:.72rem;" onclick="applyPalette('#eff6ff','#1e3a8a')">🔵 Cool</button>
+            <button class="btn-toggle" style="flex:none;padding:5px 10px;font-size:.72rem;" onclick="applyPalette('#fdf2f8','#701a75')">🟣 Vivid</button>
+            <button class="btn-toggle" style="flex:none;padding:5px 10px;font-size:.72rem;" onclick="applyPalette('#1e1b4b','#a78bfa')">🔮 Cosmic</button>
+            <button class="btn-toggle" style="flex:none;padding:5px 10px;font-size:.72rem;" onclick="applyPalette('#0c0a09','#f97316')">🔥 Ember</button>
+          </div>
+        </div>
+
+        <!-- Gradient Generator -->
+        <div class="ctrl-card">
+          <div class="ctrl-card-title"><span class="icon">≈</span> Gradient Background</div>
+          <div class="gradient-preview" id="gradient-preview"></div>
+          <div class="gradient-stops">
+            <div class="gradient-stop">
+              <label>Color 1</label>
+              <input type="color" id="grad-1" value="#6c63ff" style="width:100%;height:36px;border-radius:6px;"/>
+            </div>
+            <div class="gradient-stop">
+              <label>Color 2</label>
+              <input type="color" id="grad-2" value="#00d4ff" style="width:100%;height:36px;border-radius:6px;"/>
+            </div>
+          </div>
+          <div class="ctrl-group" style="margin-top:12px;">
+            <div class="ctrl-label"><span>Angle</span><span class="ctrl-value" id="val-grad-angle">135°</span></div>
+            <input type="range" id="ctrl-grad-angle" min="0" max="360" value="135" step="5"/>
+          </div>
+          <button class="btn-main btn-primary w-full" id="btn-apply-grad" style="width:100%;justify-content:center;margin-top:10px;">Apply Gradient BG</button>
+          <button class="btn-main btn-outline" id="btn-clear-grad" style="width:100%;justify-content:center;margin-top:6px;">Clear Gradient</button>
+        </div>
+      </div>
+
+      <!-- ====================== PRESETS PANEL ====================== -->
+      <div class="sidebar-panel" id="panel-presets">
+        <div class="ctrl-card">
+          <div class="ctrl-card-title"><span class="icon">✦</span> Style Presets</div>
+          <div class="preset-grid" id="preset-grid"></div>
+        </div>
+      </div>
+
+      <!-- ====================== FONT PAIRS PANEL ====================== -->
+      <div class="sidebar-panel" id="panel-pairs">
+        <div class="ctrl-card">
+          <div class="ctrl-card-title"><span class="icon">∞</span> Font Pairings</div>
+          <div id="pairs-list"></div>
+        </div>
+        <!-- Typography Tips -->
+        <div class="ctrl-card" style="background:rgba(108,99,255,.06);border-color:rgba(108,99,255,.2);">
+          <div class="ctrl-card-title" style="color:var(--accent);">💡 Typography Tips</div>
+          <div style="display:flex;flex-direction:column;gap:8px;" id="typo-tips"></div>
+        </div>
+      </div>
+
+      <!-- ====================== SAVED PANEL ====================== -->
+      <div class="sidebar-panel" id="panel-saved">
+        <div class="ctrl-card">
+          <div class="ctrl-card-title"><span class="icon">⭐</span> Favorites <span class="badge badge-accent" id="fav-count">0</span></div>
+          <div id="favorites-list"><p style="font-size:.78rem;color:var(--text-muted);text-align:center;padding:16px 0;">No saved styles yet. Click ⭐ to save!</p></div>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-card-title"><span class="icon">🕐</span> Recent History</div>
+          <div class="history-list" id="history-list"></div>
+        </div>
+      </div>
+
+    </div><!-- /sidebar-scroll -->
+  </aside>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main id="main-content">
+    <!-- Preview Bar -->
+    <div id="preview-bar">
+      <div class="preview-bar-left">
+        <!-- Showcase tabs -->
+        <div id="showcase-tabs">
+          <button class="showcase-tab active" data-showcase="main">Live Preview</button>
+          <button class="showcase-tab" data-showcase="hero">Hero</button>
+          <button class="showcase-tab" data-showcase="bizcard">Business Card</button>
+          <button class="showcase-tab" data-showcase="poster">Poster</button>
+          <button class="showcase-tab" data-showcase="social">Social</button>
+          <button class="showcase-tab" data-showcase="logo">Logo</button>
+        </div>
+      </div>
+      <div class="preview-bar-right" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" class="preview-text-input" id="preview-text" value="The Quick Brown Fox" placeholder="Type your text here..."/>
+        <button class="btn-main btn-random" id="btn-random-2">🎲 Random</button>
+        <button class="btn-main btn-primary" id="btn-copy-css">📋 Copy CSS</button>
+        <button class="btn-main btn-success" id="btn-dl-png">⬇ PNG</button>
+      </div>
+    </div>
+
+    <!-- Preview Canvas -->
+    <div id="preview-canvas">
+
+      <!-- LIVE PREVIEW (main) -->
+      <div class="showcase-wrap" id="view-main">
+        <div class="preview-main" id="preview-box">
+          <div
+            class="preview-main-text"
+            id="preview-text-display"
+            contenteditable="false"
+          >The Quick Brown Fox</div>
+          <span class="preview-edit-hint">click text to edit</span>
+        </div>
+
+        <!-- CSS Output -->
+        <div id="css-panel" class="css-panel">
+          <div class="css-panel-header">
+            <div class="css-panel-title">
+              <span>{ }</span> Generated CSS
+              <span class="badge badge-accent">Live</span>
+            </div>
+            <button class="btn-main btn-outline btn-sm" id="btn-copy-css-2" style="font-size:.72rem;padding:5px 12px;">📋 Copy</button>
+          </div>
+          <div class="css-code" id="css-output"></div>
+        </div>
+      </div>
+
+      <!-- HERO SHOWCASE -->
+      <div class="showcase-wrap hidden" id="view-hero">
+        <div class="hero-mockup">
+          <div style="position:relative;z-index:1;">
+            <div class="hero-mockup-badge">✦ Portfolio Website</div>
+            <div id="hero-text" style="font-size:2.8rem;font-weight:800;color:#fff;line-height:1.15;max-width:600px;">The Quick Brown Fox</div>
+            <div class="hero-mockup-sub">Creating beautiful typography experiences that leave a lasting impression on every visitor.</div>
+            <button class="hero-mockup-btn">Get Started →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUSINESS CARD -->
+      <div class="showcase-wrap hidden" id="view-bizcard">
+        <div class="bizcard-mockup">
+          <div class="bizcard bizcard-front">
+            <div class="bizcard-logo">FS</div>
+            <div>
+              <div class="bizcard-name" id="bizcard-name">The Quick Brown Fox</div>
+              <div class="bizcard-role">Typography Designer • Brand Strategist</div>
+            </div>
+          </div>
+          <div class="bizcard bizcard-back">
+            <div class="bizcard-tagline">"Design is thinking made visual"</div>
+            <div class="bizcard-contact">
+              hello@fontstudio.design<br/>
+              +1 (555) 000-0000<br/>
+              fontstudio.design
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POSTER -->
+      <div class="showcase-wrap hidden" id="view-poster" style="align-items:center;">
+        <div class="poster-mockup">
+          <div class="poster-date">2024.03.15</div>
+          <div class="poster-line"></div>
+          <div id="poster-text" style="font-size:2.5rem;font-weight:800;color:#fff;line-height:1.1;position:relative;z-index:1;">The Quick Brown Fox</div>
+          <div class="poster-sub">DESIGN • TYPOGRAPHY • CREATIVITY</div>
+        </div>
+      </div>
+
+      <!-- SOCIAL MEDIA -->
+      <div class="showcase-wrap hidden" id="view-social" style="align-items:center;">
+        <div class="social-mockup">
+          <div class="social-mockup-inner">
+            <div id="social-text" style="font-size:1.8rem;font-weight:800;color:#fff;line-height:1.2;">The Quick Brown Fox</div>
+            <div class="social-hash">#Typography #Design #FontStudio</div>
+            <div class="social-handle">@fontstudio</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGO MOCKUP -->
+      <div class="showcase-wrap hidden" id="view-logo">
+        <div class="logo-mockup">
+          <div class="logo-item">
+            <div class="logo-bg logo-bg-dark" id="logo-dark">The Quick Brown Fox</div>
+            <div class="logo-label">Dark Background</div>
+          </div>
+          <div class="logo-item">
+            <div class="logo-bg logo-bg-light" id="logo-light" style="color:#1e293b;">The Quick Brown Fox</div>
+            <div class="logo-label">Light Background</div>
+          </div>
+          <div class="logo-item">
+            <div class="logo-bg logo-bg-accent" id="logo-accent">The Quick Brown Fox</div>
+            <div class="logo-label">Gradient Background</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPARE VIEW -->
+      <div class="showcase-wrap hidden" id="view-compare">
+        <div class="compare-grid" id="compare-grid"></div>
+      </div>
+
+      <!-- INSPIRATION VIEW -->
+      <div class="showcase-wrap hidden" id="view-inspiration">
+        <div class="inspo-grid" id="inspo-grid"></div>
+      </div>
+
+    </div><!-- /preview-canvas -->
+
+    <!-- Stats Bar -->
+    <div id="stats-bar">
+      <div class="stat-item"><div class="stat-dot"></div><span>Font:</span><span class="stat-val" id="stat-font">Playfair Display</span></div>
+      <div class="stat-item"><div class="stat-dot" style="background:var(--accent2);"></div><span>Size:</span><span class="stat-val" id="stat-size">64px</span></div>
+      <div class="stat-item"><div class="stat-dot" style="background:var(--accent3);"></div><span>Weight:</span><span class="stat-val" id="stat-weight">400</span></div>
+      <div class="stat-item"><div class="stat-dot"></div><span>Spacing:</span><span class="stat-val" id="stat-spacing">0px</span></div>
+      <div class="stat-item" style="margin-left:auto;"><div class="stat-dot" style="background:#22c55e;"></div><span class="stat-val">Font Studio v1.0</span></div>
+    </div>
+  </main>
+</div><!-- /app-body -->
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- ================================================================
+     JAVASCRIPT — APPLICATION CORE
+================================================================ -->
+<script>
+/* ================================================================
+   1. FONT LIBRARY DATA
+================================================================ */
+const FONTS = {
+  'Serif': [
+    { name:'Playfair Display', family:"'Playfair Display', serif", cat:'serif' },
+    { name:'Merriweather',     family:"'Merriweather', serif",     cat:'serif' },
+    { name:'Lora',             family:"'Lora', serif",             cat:'serif' },
+    { name:'Source Serif 4',   family:"'Source Serif 4', serif",   cat:'serif' },
+    { name:'Cormorant Garamond',family:"'Cormorant Garamond', serif", cat:'serif' },
+    { name:'Libre Baskerville',family:"'Libre Baskerville', serif", cat:'serif' },
+    { name:'Fraunces',         family:"'Fraunces', serif",         cat:'serif' },
+    { name:'DM Serif Display', family:"'DM Serif Display', serif", cat:'serif' },
+    { name:'Cinzel',           family:"'Cinzel', serif",           cat:'serif' },
+  ],
+  'Sans-Serif': [
+    { name:'Inter',             family:"'Inter', sans-serif",           cat:'sans' },
+    { name:'Poppins',           family:"'Poppins', sans-serif",         cat:'sans' },
+    { name:'Montserrat',        family:"'Montserrat', sans-serif",      cat:'sans' },
+    { name:'Raleway',           family:"'Raleway', sans-serif",         cat:'sans' },
+    { name:'Roboto',            family:"'Roboto', sans-serif",          cat:'sans' },
+    { name:'Open Sans',         family:"'Open Sans', sans-serif",       cat:'sans' },
+    { name:'Nunito',            family:"'Nunito', sans-serif",          cat:'sans' },
+    { name:'DM Sans',           family:"'DM Sans', sans-serif",         cat:'sans' },
+    { name:'Manrope',           family:"'Manrope', sans-serif",         cat:'sans' },
+    { name:'Plus Jakarta Sans', family:"'Plus Jakarta Sans', sans-serif",cat:'sans' },
+  ],
+  'Modern': [
+    { name:'Space Grotesk',     family:"'Space Grotesk', sans-serif",   cat:'modern' },
+    { name:'Syne',              family:"'Syne', sans-serif",            cat:'modern' },
+    { name:'Urbanist',          family:"'Urbanist', sans-serif",        cat:'modern' },
+    { name:'Outfit',            family:"'Outfit', sans-serif",          cat:'modern' },
+    { name:'Archivo',           family:"'Archivo', sans-serif",         cat:'modern' },
+    { name:'Josefin Sans',      family:"'Josefin Sans', sans-serif",    cat:'modern' },
+  ],
+  'Display': [
+    { name:'Bebas Neue',        family:"'Bebas Neue', cursive",         cat:'display' },
+    { name:'Oswald',            family:"'Oswald', sans-serif",          cat:'display' },
+    { name:'Abril Fatface',     family:"'Abril Fatface', cursive",      cat:'display' },
+    { name:'Righteous',         family:"'Righteous', cursive",          cat:'display' },
+    { name:'Comfortaa',         family:"'Comfortaa', cursive",          cat:'display' },
+    { name:'Pacifico',          family:"'Pacifico', cursive",           cat:'display' },
+  ],
+  'Mono': [
+    { name:'JetBrains Mono',    family:"'JetBrains Mono', monospace",   cat:'mono' },
+    { name:'Fira Code',         family:"'Fira Code', monospace",        cat:'mono' },
+  ],
+};
+
+/* ================================================================
+   2. APPLICATION STATE
+================================================================ */
+const STATE = {
+  font:        "'Playfair Display', serif",
+  fontName:    'Playfair Display',
+  size:        64,
+  weight:      400,
+  spacing:     0,
+  lineHeight:  1.2,
+  wordSpacing: 0,
+  transform:   'none',
+  align:       'center',
+  style:       'normal',
+  decoration:  'none',
+  opacity:     100,
+  shadowBlur:  0,
+  shadowSpread:0,
+  textColor:   '#1e293b',
+  bgColor:     '#ffffff',
+  shadowColor: '#6c63ff',
+  gradientBg:  null,
+  text:        'The Quick Brown Fox',
+  theme:       'dark',
+  favorites:   JSON.parse(localStorage.getItem('fs_favorites') || '[]'),
+  history:     JSON.parse(localStorage.getItem('fs_history')   || '[]'),
+  showcase:    'main',
+  preset:      null,
+};
+
+/* ================================================================
+   3. STYLE PRESETS
+================================================================ */
+const PRESETS = [
+  {
+    id:'modern', name:'Modern', desc:'Clean & geometric',
+    gradient:'linear-gradient(135deg,#6c63ff,#00d4ff)',
+    font:"'Space Grotesk', sans-serif", fontName:'Space Grotesk',
+    size:72, weight:700, spacing:1, lineHeight:1.1, transform:'none',
+    textColor:'#0f172a', bgColor:'#f8fafc', shadowBlur:0,
+  },
+  {
+    id:'minimal', name:'Minimal', desc:'Elegant simplicity',
+    gradient:'linear-gradient(135deg,#94a3b8,#cbd5e1)',
+    font:"'Inter', sans-serif", fontName:'Inter',
+    size:48, weight:300, spacing:8, lineHeight:1.4, transform:'uppercase',
+    textColor:'#1e293b', bgColor:'#ffffff', shadowBlur:0,
+  },
+  {
+    id:'luxury', name:'Luxury', desc:'Opulent & refined',
+    gradient:'linear-gradient(135deg,#d4a04a,#a07030)',
+    font:"'Cormorant Garamond', serif", fontName:'Cormorant Garamond',
+    size:80, weight:500, spacing:3, lineHeight:1.2, transform:'none',
+    textColor:'#1c1008', bgColor:'#fef9f0', shadowBlur:6,
+  },
+  {
+    id:'tech', name:'Tech', desc:'Bold & futuristic',
+    gradient:'linear-gradient(135deg,#00d4ff,#0891b2)',
+    font:"'JetBrains Mono', monospace", fontName:'JetBrains Mono',
+    size:52, weight:700, spacing:2, lineHeight:1.3, transform:'uppercase',
+    textColor:'#00d4ff', bgColor:'#0a0f1e', shadowBlur:15,
+  },
+  {
+    id:'corporate', name:'Corporate', desc:'Professional & clean',
+    gradient:'linear-gradient(135deg,#1e3a8a,#1e293b)',
+    font:"'Montserrat', sans-serif", fontName:'Montserrat',
+    size:58, weight:800, spacing:0, lineHeight:1.15, transform:'none',
+    textColor:'#1e3a8a', bgColor:'#f0f4ff', shadowBlur:0,
+  },
+  {
+    id:'creative', name:'Creative', desc:'Artistic & expressive',
+    gradient:'linear-gradient(135deg,#ff6b9d,#ff9a3c)',
+    font:"'Abril Fatface', cursive", fontName:'Abril Fatface',
+    size:70, weight:400, spacing:-1, lineHeight:1.1, transform:'none',
+    textColor:'#ffffff', bgColor:'#1e0a1e', shadowBlur:20,
+  },
+];
+
+/* ================================================================
+   4. FONT PAIRINGS
+================================================================ */
+const FONT_PAIRS = [
+  {
+    heading: "'Playfair Display', serif",    headingName:'Playfair Display',
+    body:    "'Inter', sans-serif",           bodyName:'Inter',
+    style:'Editorial',
+    desc:'Classic editorial combination — powerful headers with clean body text.',
+  },
+  {
+    heading: "'Bebas Neue', cursive",         headingName:'Bebas Neue',
+    body:    "'Open Sans', sans-serif",        bodyName:'Open Sans',
+    style:'Impact',
+    desc:'Bold display with highly readable body — perfect for bold statements.',
+  },
+  {
+    heading: "'Cormorant Garamond', serif",   headingName:'Cormorant Garamond',
+    body:    "'Raleway', sans-serif",          bodyName:'Raleway',
+    style:'Luxury',
+    desc:'Elegant serif headings paired with geometric sans-serif body.',
+  },
+  {
+    heading: "'Space Grotesk', sans-serif",   headingName:'Space Grotesk',
+    body:    "'Manrope', sans-serif",          bodyName:'Manrope',
+    style:'Tech',
+    desc:'Modern geometric pair that works beautifully for tech brands.',
+  },
+  {
+    heading: "'Cinzel', serif",               headingName:'Cinzel',
+    body:    "'Josefin Sans', sans-serif",     bodyName:'Josefin Sans',
+    style:'Classic',
+    desc:'Roman-inspired capitals with art-deco body text.',
+  },
+  {
+    heading: "'Syne', sans-serif",            headingName:'Syne',
+    body:    "'DM Sans', sans-serif",          bodyName:'DM Sans',
+    style:'Contemporary',
+    desc:'Fresh, modern pairing with distinctive character.',
+  },
+  {
+    heading: "'Fraunces', serif",             headingName:'Fraunces',
+    body:    "'Plus Jakarta Sans', sans-serif",bodyName:'Plus Jakarta Sans',
+    style:'Expressive',
+    desc:'Quirky serif headings with clean, modern body text.',
+  },
+  {
+    heading: "'Abril Fatface', cursive",      headingName:'Abril Fatface',
+    body:    "'Archivo', sans-serif",          bodyName:'Archivo',
+    style:'Magazine',
+    desc:'High-contrast editorial pairing for magazine-style layouts.',
+  },
+];
+
+/* ================================================================
+   5. TYPOGRAPHY TIPS
+================================================================ */
+const TYPO_TIPS = [
+  { icon:'📏', tip:'Keep body text between 16–21px for optimal readability.' },
+  { icon:'↔', tip:'For headings, negative letter-spacing (-0.02em) adds impact.' },
+  { icon:'↕', tip:'Line height of 1.5–1.7 improves readability for body text.' },
+  { icon:'🎨', tip:'Limit to 2–3 font families per design for visual harmony.' },
+  { icon:'⚖', tip:'Contrast ratio of 4.5:1 ensures WCAG AA accessibility.' },
+  { icon:'✦', tip:'Pair a serif with a sans-serif for classic professional look.' },
+];
+
+/* ================================================================
+   6. INSPIRATION CARDS
+================================================================ */
+const INSPIRATIONS = [
+  { text:'Vogue', heading:"'Cinzel', serif", size:2.5, weight:900, textColor:'#1a1a1a', bg:'#f5f0eb', desc:'Fashion Editorial', spacing:8 },
+  { text:'FUTURE', heading:"'Bebas Neue', cursive", size:3, weight:400, textColor:'#00d4ff', bg:'#0a0f1e', desc:'Tech Brand', spacing:4 },
+  { text:'Clarity', heading:"'Cormorant Garamond', serif", size:2.8, weight:300, textColor:'#2d1b00', bg:'#fef9f0', desc:'Luxury Lifestyle', spacing:2 },
+  { text:'Bold', heading:"'Abril Fatface', cursive", size:3.2, weight:400, textColor:'#ffffff', bg:'#1e0a1e', desc:'Creative Studio', spacing:0 },
+  { text:'MINIMAL', heading:"'Inter', sans-serif", size:1.8, weight:200, textColor:'#334155', bg:'#f8fafc', desc:'Minimal Design', spacing:12 },
+  { text:'IMPACT', heading:"'Oswald', sans-serif", size:2.6, weight:700, textColor:'#ffffff', bg:'linear-gradient(135deg,#6c63ff,#00d4ff)', desc:'Startup Brand', spacing:2 },
+  { text:'Grace', heading:"'Pacifico', cursive", size:2.4, weight:400, textColor:'#7c3aed', bg:'#fdf4ff', desc:'Boutique Brand', spacing:1 },
+  { text:'DIGITAL', heading:"'JetBrains Mono', monospace", size:2, weight:700, textColor:'#22c55e', bg:'#0a1a0f', desc:'Dev / Tech', spacing:4 },
+  { text:'Luxe', heading:"'Lora', serif", size:2.8, weight:700, textColor:'#92400e', bg:'#fef3c7', desc:'Premium Brand', spacing:3 },
+];
+
+/* ================================================================
+   7. DOM REFERENCES
+================================================================ */
+const $ = id => document.getElementById(id);
+const previewDisplay = $('preview-text-display');
+const previewBox     = $('preview-box');
+const previewInput   = $('preview-text');
+
+/* ================================================================
+   8. APPLY STYLES — Core Function
+================================================================ */
+function applyStyles(addHistory=false) {
+  const s = STATE;
+  const shadow = s.shadowBlur > 0
+    ? `${s.shadowColor} 0px ${s.shadowBlur/2}px ${s.shadowBlur}px, ${s.shadowColor} 0px 0px ${s.shadowSpread}px`
+    : 'none';
+
+  // Style for main preview text
+  const textStyles = {
+    fontFamily:      s.font,
+    fontSize:        s.size + 'px',
+    fontWeight:      s.weight,
+    letterSpacing:   s.spacing + 'px',
+    lineHeight:      s.lineHeight,
+    wordSpacing:     s.wordSpacing + 'px',
+    textTransform:   s.transform,
+    textAlign:       s.align,
+    fontStyle:       s.style,
+    textDecoration:  s.decoration,
+    opacity:         s.opacity / 100,
+    color:           s.textColor,
+    textShadow:      shadow,
+  };
+
+  Object.assign(previewDisplay.style, textStyles);
+
+  // Background
+  if (s.gradientBg) {
+    previewBox.style.background = s.gradientBg;
+  } else {
+    previewBox.style.background = s.bgColor;
+  }
+
+  // Update showcase displays
+  updateShowcases();
+  updateCSSOutput();
+  updateStatBar();
+
+  if (addHistory && s.text) addToHistory();
+}
+
+/* ================================================================
+   9. UPDATE SHOWCASES
+================================================================ */
+function updateShowcases() {
+  const s = STATE;
+  const txt = s.text || 'The Quick Brown Fox';
+
+  // Shared style object for showcase elements
+  const style = `font-family:${s.font};font-weight:${s.weight};letter-spacing:${s.spacing}px;text-transform:${s.transform};font-style:${s.style};`;
+
+  // Hero
+  const heroText = $('hero-text');
+  if (heroText) { heroText.style.cssText += ';' + style; heroText.textContent = txt; }
+
+  // Business Card
+  const bizcardName = $('bizcard-name');
+  if (bizcardName) { bizcardName.style.cssText += ';' + style; bizcardName.textContent = txt; }
+
+  // Poster
+  const posterText = $('poster-text');
+  if (posterText) { posterText.style.cssText += ';' + style; posterText.textContent = txt; }
+
+  // Social
+  const socialText = $('social-text');
+  if (socialText) { socialText.style.cssText += ';' + style; socialText.textContent = txt; }
+
+  // Logo
+  ['logo-dark','logo-light','logo-accent'].forEach(id => {
+    const el = $(id);
+    if (el) {
+      el.style.fontFamily   = s.font;
+      el.style.fontWeight   = s.weight;
+      el.style.letterSpacing = s.spacing + 'px';
+      el.style.fontSize     = Math.min(s.size * 0.3, 28) + 'px';
+      el.textContent = txt;
+    }
+  });
+}
+
+/* ================================================================
+   10. CSS OUTPUT GENERATOR
+================================================================ */
+function updateCSSOutput() {
+  const s = STATE;
+  const shadow = s.shadowBlur > 0
+    ? `${s.shadowColor} 0px ${s.shadowBlur/2}px ${s.shadowBlur}px`
+    : 'none';
+
+  const css = `/* Font Studio — Generated CSS */
+.styled-text {
+  font-family:     ${s.font};
+  font-size:       ${s.size}px;
+  font-weight:     ${s.weight};
+  font-style:      ${s.style};
+  letter-spacing:  ${s.spacing}px;
+  line-height:     ${s.lineHeight};
+  word-spacing:    ${s.wordSpacing}px;
+  text-transform:  ${s.transform};
+  text-align:      ${s.align};
+  text-decoration: ${s.decoration};
+  color:           ${s.textColor};
+  background:      ${s.gradientBg || s.bgColor};
+  text-shadow:     ${shadow};
+  opacity:         ${s.opacity / 100};
+}`;
+
+  const output = $('css-output');
+  if (output) output.textContent = css;
+}
+
+/* ================================================================
+   11. STATS BAR UPDATE
+================================================================ */
+function updateStatBar() {
+  const s = STATE;
+  const statFont    = $('stat-font');    if (statFont)    statFont.textContent    = s.fontName;
+  const statSize    = $('stat-size');    if (statSize)    statSize.textContent    = s.size + 'px';
+  const statWeight  = $('stat-weight'); if (statWeight)  statWeight.textContent  = s.weight;
+  const statSpacing = $('stat-spacing'); if (statSpacing) statSpacing.textContent = s.spacing + 'px';
+}
+
+/* ================================================================
+   12. BUILD FONT LIBRARY UI
+================================================================ */
+function buildFontLibrary() {
+  const container = $('font-library');
+  if (!container) return;
+  container.innerHTML = '';
+
+  Object.entries(FONTS).forEach(([cat, fonts]) => {
+    const label = document.createElement('span');
+    label.className = 'font-cat-label';
+    label.textContent = cat;
+    container.appendChild(label);
+
+    const grid = document.createElement('div');
+    grid.className = 'font-grid';
+
+    fonts.forEach(f => {
+      const card = document.createElement('div');
+      card.className = 'font-card' + (f.family === STATE.font ? ' active' : '');
+      card.dataset.family = f.family;
+      card.dataset.name   = f.name;
+      card.innerHTML = `
+        <div class="font-card-name">${f.name}</div>
+        <div class="font-card-preview" style="font-family:${f.family};">Aa</div>
+      `;
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.font-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        STATE.font     = f.family;
+        STATE.fontName = f.name;
+        applyStyles(true);
+        showToast(`✦ ${f.name} selected`, 'success');
+      });
+      grid.appendChild(card);
+    });
+    container.appendChild(grid);
+  });
+}
+
+/* ================================================================
+   13. FONT SEARCH
+================================================================ */
+$('font-search').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  document.querySelectorAll('.font-card').forEach(card => {
+    const match = card.dataset.name.toLowerCase().includes(q);
+    card.style.display = match ? '' : 'none';
+  });
+  // Show/hide category labels
+  document.querySelectorAll('.font-cat-label').forEach(label => {
+    const grid = label.nextElementSibling;
+    if (!grid) return;
+    const visible = Array.from(grid.querySelectorAll('.font-card')).some(c => c.style.display !== 'none');
+    label.style.display = visible ? '' : 'none';
+  });
+});
+
+/* ================================================================
+   14. BUILD PRESETS UI
+================================================================ */
+function buildPresets() {
+  const grid = $('preset-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  PRESETS.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'preset-card' + (STATE.preset === p.id ? ' active' : '');
+    card.style.setProperty('--preset-gradient', p.gradient);
+    card.innerHTML = `
+      <div class="preset-name">${p.name}</div>
+      <div class="preset-desc">${p.desc}</div>
+    `;
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      applyPreset(p);
+    });
+    grid.appendChild(card);
+  });
+}
+
+function applyPreset(p) {
+  STATE.font        = p.font;
+  STATE.fontName    = p.fontName;
+  STATE.size        = p.size;
+  STATE.weight      = p.weight;
+  STATE.spacing     = p.spacing;
+  STATE.lineHeight  = p.lineHeight;
+  STATE.transform   = p.transform;
+  STATE.textColor   = p.textColor;
+  STATE.bgColor     = p.bgColor;
+  STATE.shadowBlur  = p.shadowBlur;
+  STATE.gradientBg  = null;
+  STATE.preset      = p.id;
+
+  // Sync UI controls
+  syncControls();
+  applyStyles(true);
+  showToast(`✦ ${p.name} preset applied!`, 'success');
+}
+
+/* ================================================================
+   15. BUILD FONT PAIRINGS UI
+================================================================ */
+function buildPairings() {
+  const list = $('pairs-list');
+  if (!list) return;
+  list.innerHTML = '';
+
+  FONT_PAIRS.forEach(pair => {
+    const card = document.createElement('div');
+    card.className = 'pairing-card';
+    card.innerHTML = `
+      <div class="pairing-heading" style="font-family:${pair.heading}">${STATE.text || 'Perfect Pairing'}</div>
+      <div class="pairing-body" style="font-family:${pair.body}">The quick brown fox jumps over the lazy dog. This shows how the body font reads at normal size.</div>
+      <div class="pairing-info">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <span class="pairing-tag">${pair.headingName}</span>
+          <span class="pairing-tag" style="background:rgba(0,212,255,.1);color:var(--accent2);border-color:rgba(0,212,255,.25);">${pair.bodyName}</span>
+        </div>
+        <span class="badge badge-accent">${pair.style}</span>
+      </div>
+    `;
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.pairing-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      STATE.font     = pair.heading;
+      STATE.fontName = pair.headingName;
+      STATE.weight   = 700;
+      syncControls();
+      applyStyles(true);
+      // Update font card selection
+      document.querySelectorAll('.font-card').forEach(c => {
+        c.classList.toggle('active', c.dataset.family === pair.heading);
+      });
+      showToast(`✦ ${pair.headingName} + ${pair.bodyName} applied!`, 'success');
+    });
+    list.appendChild(card);
+  });
+}
+
+/* ================================================================
+   16. TYPOGRAPHY TIPS
+================================================================ */
+function buildTypoTips() {
+  const el = $('typo-tips');
+  if (!el) return;
+  el.innerHTML = TYPO_TIPS.map(t => `
+    <div style="display:flex;gap:8px;font-size:.75rem;color:var(--text-secondary);line-height:1.5;">
+      <span>${t.icon}</span><span>${t.tip}</span>
+    </div>
+  `).join('');
+}
+
+/* ================================================================
+   17. INSPIRATION GALLERY
+================================================================ */
+function buildInspiration() {
+  const grid = $('inspo-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  INSPIRATIONS.forEach(inspo => {
+    const card = document.createElement('div');
+    card.className = 'inspo-card';
+    const isGrad = inspo.bg.includes('gradient');
+    card.innerHTML = `
+      <div class="inspo-preview" style="background:${isGrad ? inspo.bg : inspo.bg};">
+        <div style="
+          font-family:${inspo.heading};
+          font-size:${inspo.size}rem;
+          font-weight:${inspo.weight};
+          color:${inspo.textColor};
+          letter-spacing:${inspo.spacing}px;
+          text-align:center;
+          line-height:1.1;
+        ">${inspo.text}</div>
+      </div>
+      <div class="inspo-meta">
+        <div style="font-size:.8rem;font-weight:600;color:var(--text-primary);">${inspo.desc}</div>
+        <div class="inspo-fonts">${inspo.heading.split("'")[1]}</div>
+      </div>
+    `;
+    card.addEventListener('click', () => {
+      STATE.font       = inspo.heading;
+      STATE.fontName   = inspo.heading.split("'")[1] || 'Font';
+      STATE.size       = Math.round(inspo.size * 20);
+      STATE.weight     = inspo.weight;
+      STATE.spacing    = inspo.spacing;
+      STATE.textColor  = inspo.textColor;
+      STATE.bgColor    = isGrad ? '#ffffff' : inspo.bg;
+      STATE.gradientBg = isGrad ? inspo.bg : null;
+      syncControls();
+      applyStyles(true);
+      // Switch to preview view
+      switchView('main');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('.nav-btn[data-view="preview"]').classList.add('active');
+      showToast(`✦ ${inspo.desc} style applied!`, 'success');
+    });
+    grid.appendChild(card);
+  });
+}
+
+/* ================================================================
+   18. COMPARE MODE
+================================================================ */
+function buildCompare() {
+  const grid = $('compare-grid');
+  if (!grid) return;
+  // Show 4 random fonts compared with current text
+  const allFonts = Object.values(FONTS).flat();
+  const shuffled = allFonts.sort(() => Math.random() - .5).slice(0, 4);
+  grid.innerHTML = '';
+  shuffled.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'compare-card';
+    card.innerHTML = `
+      <div class="compare-header">
+        <div class="compare-font-name">${f.name}</div>
+        <button class="btn-main btn-outline" style="font-size:.7rem;padding:4px 10px;" onclick="selectFontFromCompare('${f.family}','${f.name}')">Use Font</button>
+      </div>
+      <div class="compare-body">
+        <div style="
+          font-family:${f.family};
+          font-size:${Math.min(STATE.size, 48)}px;
+          font-weight:${STATE.weight};
+          color:var(--text-primary);
+          line-height:${STATE.lineHeight};
+          letter-spacing:${STATE.spacing}px;
+          text-transform:${STATE.transform};
+        ">${STATE.text || 'Comparing Fonts'}</div>
+        <div style="font-family:${f.family};font-size:.82rem;color:var(--text-secondary);margin-top:12px;line-height:1.6;">
+          AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz<br/>0123456789 !@#$%^&*()
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+window.selectFontFromCompare = function(family, name) {
+  STATE.font     = family;
+  STATE.fontName = name;
+  syncControls();
+  applyStyles(true);
+  showToast(`✦ ${name} selected!`, 'success');
+};
+
+/* ================================================================
+   19. CONTROLS WIRING
+================================================================ */
+
+// Range Sliders
+function wireRange(id, stateKey, displayId, unit='px', decimals=0) {
+  const el = $(id);
+  const disp = $(displayId);
+  if (!el) return;
+  el.addEventListener('input', () => {
+    const val = parseFloat(el.value);
+    STATE[stateKey] = val;
+    if (disp) disp.textContent = val.toFixed(decimals) + unit;
+    // Update range fill
+    const min = parseFloat(el.min), max = parseFloat(el.max);
+    const pct = ((val - min) / (max - min)) * 100;
+    el.style.setProperty('--pct', pct + '%');
+    applyStyles();
+  });
+}
+wireRange('ctrl-size',        'size',        'val-size',        'px', 0);
+wireRange('ctrl-spacing',     'spacing',     'val-spacing',     'px', 1);
+wireRange('ctrl-lineheight',  'lineHeight',  'val-lineheight',  '',   1);
+wireRange('ctrl-wordspacing', 'wordSpacing', 'val-wordspacing', 'px', 0);
+wireRange('ctrl-opacity',     'opacity',     'val-opacity',     '%',  0);
+wireRange('ctrl-shadow',      'shadowBlur',  'val-shadow',      'px', 0);
+wireRange('ctrl-shadow-spread','shadowSpread','val-shadow-spread','px',0);
+
+// Toggle Groups
+function wireToggleGroup(groupId, stateKey, callback) {
+  const group = $(groupId);
+  if (!group) return;
+  group.querySelectorAll('.btn-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      group.querySelectorAll('.btn-toggle').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      STATE[stateKey] = btn.dataset.val;
+      if (callback) callback(btn.dataset.val);
+      applyStyles();
+    });
+  });
+}
+wireToggleGroup('weight-group',     'weight');
+wireToggleGroup('transform-group',  'transform');
+wireToggleGroup('align-group',      'align');
+wireToggleGroup('style-group',      'style');
+wireToggleGroup('decoration-group', 'decoration');
+
+// Color Pickers
+function wireColor(id, hexId, stateKey, callback) {
+  const el = $(id);
+  const hex = $(hexId);
+  if (!el) return;
+  el.addEventListener('input', () => {
+    STATE[stateKey] = el.value;
+    if (hex) hex.textContent = el.value;
+    if (callback) callback();
+    applyStyles();
+  });
+}
+wireColor('color-text',   'hex-text',   'textColor');
+wireColor('color-bg',     'hex-bg',     'bgColor',   () => { STATE.gradientBg = null; });
+wireColor('color-shadow', 'hex-shadow', 'shadowColor');
+
+// Gradient Builder
+const grad1 = $('grad-1'), grad2 = $('grad-2');
+const gradAngle = $('ctrl-grad-angle');
+function updateGradientPreview() {
+  const angle = gradAngle ? gradAngle.value : 135;
+  const c1 = grad1 ? grad1.value : '#6c63ff';
+  const c2 = grad2 ? grad2.value : '#00d4ff';
+  const grd = `linear-gradient(${angle}deg, ${c1}, ${c2})`;
+  const prev = $('gradient-preview');
+  if (prev) prev.style.background = grd;
+}
+if (grad1) grad1.addEventListener('input', updateGradientPreview);
+if (grad2) grad2.addEventListener('input', updateGradientPreview);
+if (gradAngle) {
+  gradAngle.addEventListener('input', () => {
+    const val = $('val-grad-angle');
+    if (val) val.textContent = gradAngle.value + '°';
+    const min = parseFloat(gradAngle.min), max = parseFloat(gradAngle.max);
+    const pct = ((gradAngle.value - min) / (max - min)) * 100;
+    gradAngle.style.setProperty('--pct', pct + '%');
+    updateGradientPreview();
+  });
+}
+updateGradientPreview();
+
+$('btn-apply-grad').addEventListener('click', () => {
+  const angle = gradAngle ? gradAngle.value : 135;
+  const c1 = grad1 ? grad1.value : '#6c63ff';
+  const c2 = grad2 ? grad2.value : '#00d4ff';
+  STATE.gradientBg = `linear-gradient(${angle}deg, ${c1}, ${c2})`;
+  applyStyles();
+  showToast('✦ Gradient applied!', 'success');
+});
+$('btn-clear-grad').addEventListener('click', () => {
+  STATE.gradientBg = null;
+  applyStyles();
+  showToast('Gradient cleared');
+});
+
+/* ================================================================
+   20. PREVIEW TEXT INPUT
+================================================================ */
+previewInput.addEventListener('input', () => {
+  STATE.text = previewInput.value || 'The Quick Brown Fox';
+  previewDisplay.textContent = STATE.text;
+  updateShowcases();
+  updateCSSOutput();
+});
+
+// Contenteditable direct editing
+previewDisplay.addEventListener('click', () => {
+  previewDisplay.contentEditable = 'true';
+  previewDisplay.focus();
+});
+previewDisplay.addEventListener('blur', () => {
+  previewDisplay.contentEditable = 'false';
+  STATE.text = previewDisplay.textContent || 'The Quick Brown Fox';
+  previewInput.value = STATE.text;
+  updateShowcases();
+});
+previewDisplay.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') previewDisplay.blur();
+});
+
+// Quick palette applier
+window.applyPalette = function(bg, text) {
+  STATE.bgColor   = bg;
+  STATE.textColor = text;
+  STATE.gradientBg = null;
+  $('color-bg').value   = bg;
+  $('color-text').value = text;
+  $('hex-bg').textContent   = bg;
+  $('hex-text').textContent = text;
+  applyStyles();
+  showToast(`✦ Palette applied!`, 'success');
+};
+
+/* ================================================================
+   21. SHOWCASE TABS
+================================================================ */
+document.querySelectorAll('.showcase-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const showcase = tab.dataset.showcase;
+    switchShowcase(showcase);
+  });
+});
+
+function switchShowcase(id) {
+  document.querySelectorAll('.showcase-tab').forEach(t => t.classList.toggle('active', t.dataset.showcase === id));
+  const views = ['main','hero','bizcard','poster','social','logo'];
+  views.forEach(v => {
+    const el = $(`view-${v}`);
+    if (el) el.classList.toggle('hidden', v !== id);
+  });
+  STATE.showcase = id;
+  if (id === 'main') { updateCSSOutput(); }
+}
+
+/* ================================================================
+   22. NAVIGATION VIEWS
+================================================================ */
+document.querySelectorAll('.nav-btn[data-view]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    switchView(btn.dataset.view);
+  });
+});
+
+function switchView(view) {
+  // Show/hide appropriate content areas
+  const viewMap = {
+    'preview':     ['view-main','view-hero','view-bizcard','view-poster','view-social','view-logo'],
+    'compare':     ['view-compare'],
+    'inspiration': ['view-inspiration'],
+    'css':         ['view-main'],
+  };
+
+  // Hide all dynamic views
+  ['view-compare','view-inspiration'].forEach(id => {
+    const el = $(id);
+    if (el) el.classList.add('hidden');
+  });
+
+  if (view === 'compare') {
+    // Show only compare
+    document.querySelectorAll('.showcase-tab').forEach(t => t.style.display = 'none');
+    const compareEl = $('view-compare');
+    if (compareEl) compareEl.classList.remove('hidden');
+    // Hide other showcases
+    ['view-main','view-hero','view-bizcard','view-poster','view-social','view-logo'].forEach(id => {
+      const el = $(id);
+      if (el) el.classList.add('hidden');
+    });
+    buildCompare();
+  } else if (view === 'inspiration') {
+    document.querySelectorAll('.showcase-tab').forEach(t => t.style.display = 'none');
+    ['view-main','view-hero','view-bizcard','view-poster','view-social','view-logo'].forEach(id => {
+      const el = $(id);
+      if (el) el.classList.add('hidden');
+    });
+    const inspoEl = $('view-inspiration');
+    if (inspoEl) inspoEl.classList.remove('hidden');
+  } else {
+    // Preview or CSS
+    document.querySelectorAll('.showcase-tab').forEach(t => t.style.display = '');
+    switchShowcase(STATE.showcase === 'main' ? 'main' : STATE.showcase);
+  }
+}
+
+/* ================================================================
+   23. SIDEBAR TABS
+================================================================ */
+document.querySelectorAll('#sidebar-tabs .s-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('#sidebar-tabs .s-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.sidebar-panel').forEach(p => p.classList.remove('active'));
+    const panel = $(`panel-${tab.dataset.panel}`);
+    if (panel) { panel.classList.add('active'); panel.classList.add('section-fade'); setTimeout(()=>panel.classList.remove('section-fade'),400); }
+    // Rebuild pairs text when switching to pairs
+    if (tab.dataset.panel === 'pairs') buildPairings();
+  });
+});
+
+/* ================================================================
+   24. FAVORITES & HISTORY
+================================================================ */
+function saveToFavorites() {
+  const fav = {
+    id:       Date.now(),
+    fontName: STATE.fontName,
+    font:     STATE.font,
+    size:     STATE.size,
+    weight:   STATE.weight,
+    spacing:  STATE.spacing,
+    textColor:STATE.textColor,
+    bgColor:  STATE.bgColor,
+    text:     STATE.text,
+    time:     new Date().toLocaleTimeString(),
+  };
+  STATE.favorites.unshift(fav);
+  if (STATE.favorites.length > 20) STATE.favorites.pop();
+  localStorage.setItem('fs_favorites', JSON.stringify(STATE.favorites));
+  renderFavorites();
+  showToast('⭐ Saved to favorites!', 'success');
+}
+
+function renderFavorites() {
+  const list = $('favorites-list');
+  const count = $('fav-count');
+  if (count) count.textContent = STATE.favorites.length;
+  if (!list) return;
+
+  if (STATE.favorites.length === 0) {
+    list.innerHTML = '<p style="font-size:.78rem;color:var(--text-muted);text-align:center;padding:16px 0;">No saved styles yet. Click ⭐ to save!</p>';
+    return;
+  }
+  list.innerHTML = STATE.favorites.map((f, i) => `
+    <div class="fav-card" onclick="applyFavorite(${i})">
+      <div class="fav-preview">
+        <div class="fav-name" style="font-family:${f.font};color:${f.textColor};">${f.fontName}</div>
+        <div class="fav-meta">${f.size}px • W${f.weight} • ${f.time}</div>
+      </div>
+      <span class="fav-del" onclick="event.stopPropagation();deleteFavorite(${i})">🗑</span>
+    </div>
+  `).join('');
+}
+
+window.applyFavorite = function(i) {
+  const f = STATE.favorites[i];
+  if (!f) return;
+  Object.assign(STATE, {
+    font:f.font, fontName:f.fontName,
+    size:f.size, weight:f.weight, spacing:f.spacing,
+    textColor:f.textColor, bgColor:f.bgColor,
+  });
+  syncControls();
+  applyStyles();
+  showToast(`✦ ${f.fontName} style applied!`, 'success');
+};
+window.deleteFavorite = function(i) {
+  STATE.favorites.splice(i, 1);
+  localStorage.setItem('fs_favorites', JSON.stringify(STATE.favorites));
+  renderFavorites();
+  showToast('Favorite removed');
+};
+
+function addToHistory() {
+  const entry = {
+    fontName: STATE.fontName,
+    font:     STATE.font,
+    size:     STATE.size,
+    weight:   STATE.weight,
+    spacing:  STATE.spacing,
+    textColor:STATE.textColor,
+    bgColor:  STATE.bgColor,
+    time:     new Date().toLocaleTimeString(),
+  };
+  // Avoid duplicates
+  if (STATE.history.length && STATE.history[0].fontName === entry.fontName) return;
+  STATE.history.unshift(entry);
+  if (STATE.history.length > 10) STATE.history.pop();
+  localStorage.setItem('fs_history', JSON.stringify(STATE.history));
+  renderHistory();
+}
+
+function renderHistory() {
+  const list = $('history-list');
+  if (!list) return;
+  if (STATE.history.length === 0) {
+    list.innerHTML = '<p style="font-size:.75rem;color:var(--text-muted);">No history yet.</p>';
+    return;
+  }
+  list.innerHTML = STATE.history.map((h, i) => `
+    <div class="history-chip" onclick="applyHistoryEntry(${i})">
+      <div class="history-chip-preview" style="font-family:${h.font};color:${h.textColor};">${h.fontName}</div>
+      <div class="history-chip-time">${h.time}</div>
+    </div>
+  `).join('');
+}
+window.applyHistoryEntry = function(i) {
+  const h = STATE.history[i];
+  if (!h) return;
+  Object.assign(STATE, h);
+  syncControls();
+  applyStyles();
+  showToast(`✦ History restored: ${h.fontName}`, 'success');
+};
+
+/* ================================================================
+   25. RANDOM FONT GENERATOR
+================================================================ */
+function randomize() {
+  const allFonts = Object.values(FONTS).flat();
+  const f = allFonts[Math.floor(Math.random() * allFonts.length)];
+  const sizes    = [32, 48, 56, 64, 72, 80, 96];
+  const weights  = [300, 400, 500, 600, 700, 800];
+  const spacings = [-2, 0, 1, 2, 4, 6, 8];
+  const palettes = [
+    {bg:'#ffffff',tc:'#1e293b'},{bg:'#0f172a',tc:'#f0f4ff'},
+    {bg:'#fef3c7',tc:'#92400e'},{bg:'#1e1b4b',tc:'#a78bfa'},
+    {bg:'#ecfdf5',tc:'#065f46'},{bg:'#fff1f2',tc:'#9f1239'},
+    {bg:'#f0fdf4',tc:'#14532d'},{bg:'#0c0a09',tc:'#f97316'},
+  ];
+  const pal = palettes[Math.floor(Math.random() * palettes.length)];
+
+  STATE.font      = f.family;
+  STATE.fontName  = f.name;
+  STATE.size      = sizes[Math.floor(Math.random() * sizes.length)];
+  STATE.weight    = weights[Math.floor(Math.random() * weights.length)];
+  STATE.spacing   = spacings[Math.floor(Math.random() * spacings.length)];
+  STATE.textColor = pal.tc;
+  STATE.bgColor   = pal.bg;
+  STATE.gradientBg = null;
+
+  syncControls();
+  applyStyles(true);
+
+  // Visual shake
+  const btn = $('btn-random');
+  if (btn) { btn.classList.add('shake'); setTimeout(()=>btn.classList.remove('shake'),400); }
+
+  document.querySelectorAll('.font-card').forEach(c => {
+    c.classList.toggle('active', c.dataset.family === STATE.font);
+  });
+  showToast(`🎲 ${f.name} — randomized!`, 'success');
+}
+
+$('btn-random').addEventListener('click', randomize);
+$('btn-random-2').addEventListener('click', randomize);
+
+/* ================================================================
+   26. COPY CSS
+================================================================ */
+function copyCSSToClipboard() {
+  const s = STATE;
+  const shadow = s.shadowBlur > 0
+    ? `${s.shadowColor} 0px ${s.shadowBlur/2}px ${s.shadowBlur}px`
+    : 'none';
+  const css = `.styled-text {\n  font-family: ${s.font};\n  font-size: ${s.size}px;\n  font-weight: ${s.weight};\n  font-style: ${s.style};\n  letter-spacing: ${s.spacing}px;\n  line-height: ${s.lineHeight};\n  text-transform: ${s.transform};\n  text-align: ${s.align};\n  color: ${s.textColor};\n  background: ${s.gradientBg || s.bgColor};\n  text-shadow: ${shadow};\n}`;
+  navigator.clipboard.writeText(css)
+    .then(() => showToast('📋 CSS copied to clipboard!', 'success'))
+    .catch(() => showToast('❌ Copy failed — try manually', 'error'));
+}
+$('btn-copy-css').addEventListener('click', copyCSSToClipboard);
+$('btn-copy-css-2').addEventListener('click', copyCSSToClipboard);
+$('btn-share').addEventListener('click', copyCSSToClipboard);
+
+/* ================================================================
+   27. DOWNLOAD PNG
+================================================================ */
+async function downloadPNG() {
+  showToast('⬇ Preparing download…');
+  // Use html2canvas-like approach via canvas
+  const box = $('preview-box');
+  const textEl = $('preview-text-display');
+  if (!box || !textEl) return;
+
+  try {
+    // Create a canvas element
+    const canvas  = document.createElement('canvas');
+    const scale   = 2; // Retina
+    const w = box.offsetWidth;
+    const h = box.offsetHeight;
+    canvas.width  = w * scale;
+    canvas.height = h * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+
+    // Background
+    if (STATE.gradientBg) {
+      // Parse gradient (simple linear)
+      const match = STATE.gradientBg.match(/linear-gradient\((\d+)deg,\s*([^,]+),\s*([^)]+)\)/);
+      if (match) {
+        const angle = parseInt(match[1]);
+        const rad = (angle - 90) * Math.PI / 180;
+        const grd = ctx.createLinearGradient(
+          w/2 - Math.cos(rad)*w, h/2 - Math.sin(rad)*h,
+          w/2 + Math.cos(rad)*w, h/2 + Math.sin(rad)*h
+        );
+        grd.addColorStop(0, match[2].trim());
+        grd.addColorStop(1, match[3].trim());
+        ctx.fillStyle = grd;
+      } else { ctx.fillStyle = STATE.bgColor; }
+    } else {
+      ctx.fillStyle = STATE.bgColor;
+    }
+    ctx.fillRect(0, 0, w, h);
+
+    // Text
+    const computedStyle = window.getComputedStyle(textEl);
+    ctx.font = `${STATE.style} ${STATE.weight} ${STATE.size}px ${STATE.fontName}, serif`;
+    ctx.fillStyle = STATE.textColor;
+    ctx.textAlign = STATE.align === 'center' ? 'center' : STATE.align === 'right' ? 'right' : 'left';
+    ctx.letterSpacing = STATE.spacing + 'px';
+    const textX = STATE.align === 'center' ? w/2 : STATE.align === 'right' ? w - 48 : 48;
+    const textY = h / 2 + STATE.size / 3;
+
+    if (STATE.shadowBlur > 0) {
+      ctx.shadowColor   = STATE.shadowColor;
+      ctx.shadowBlur    = STATE.shadowBlur;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = STATE.shadowBlur / 2;
+    }
+    ctx.fillText(STATE.text || 'The Quick Brown Fox', textX, textY);
+
+    // Download
+    const link = document.createElement('a');
+    link.download = `font-studio-${STATE.fontName.replace(/\s+/g,'-').toLowerCase()}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('✅ PNG downloaded!', 'success');
+  } catch(e) {
+    console.error(e);
+    showToast('❌ Download failed — try another browser', 'error');
+  }
+}
+$('btn-download-png').addEventListener('click', downloadPNG);
+$('btn-dl-png').addEventListener('click', downloadPNG);
+
+/* ================================================================
+   28. SAVE FAVORITES BUTTON
+================================================================ */
+$('btn-save-fav').addEventListener('click', saveToFavorites);
+
+/* ================================================================
+   29. DARK / LIGHT THEME TOGGLE
+================================================================ */
+const themeBtn = $('btn-theme');
+themeBtn.addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  themeBtn.textContent = isDark ? '🌙' : '☀️';
+  STATE.theme = isDark ? 'light' : 'dark';
+  showToast(`${isDark ? '☀️ Light' : '🌙 Dark'} theme enabled`);
+});
+
+/* ================================================================
+   30. TOAST NOTIFICATION SYSTEM
+================================================================ */
+function showToast(msg, type='default', duration=2800) {
+  const container = $('toast-container');
+  if (!container) return;
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  const icons = { success:'✅', error:'❌', default:'ℹ️' };
+  toast.innerHTML = `<span class="toast-icon">${icons[type]||icons.default}</span><span>${msg}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(20px)';
+    toast.style.transition = 'all .3s ease';
+    setTimeout(() => toast.remove(), 300);
+  }, duration);
+}
+
+/* ================================================================
+   31. SYNC UI CONTROLS FROM STATE
+================================================================ */
+function syncControls() {
+  // Range sliders
+  const ranges = [
+    ['ctrl-size', 'size', 'val-size', 'px', 0],
+    ['ctrl-spacing', 'spacing', 'val-spacing', 'px', 1],
+    ['ctrl-lineheight', 'lineHeight', 'val-lineheight', '', 1],
+    ['ctrl-wordspacing', 'wordSpacing', 'val-wordspacing', 'px', 0],
+    ['ctrl-opacity', 'opacity', 'val-opacity', '%', 0],
+    ['ctrl-shadow', 'shadowBlur', 'val-shadow', 'px', 0],
+  ];
+  ranges.forEach(([id, key, dispId, unit, dec]) => {
+    const el = $(id);
+    if (!el) return;
+    el.value = STATE[key];
+    const disp = $(dispId);
+    if (disp) disp.textContent = parseFloat(STATE[key]).toFixed(dec) + unit;
+    const min = parseFloat(el.min), max = parseFloat(el.max);
+    const pct = ((STATE[key] - min) / (max - min)) * 100;
+    el.style.setProperty('--pct', pct + '%');
+  });
+
+  // Toggle groups
+  [
+    ['weight-group',    'weight',     'data-val'],
+    ['transform-group', 'transform',  'data-val'],
+    ['align-group',     'align',      'data-val'],
+    ['style-group',     'style',      'data-val'],
+    ['decoration-group','decoration', 'data-val'],
+  ].forEach(([gId, key, attr]) => {
+    const group = $(gId);
+    if (!group) return;
+    group.querySelectorAll('.btn-toggle').forEach(btn => {
+      btn.classList.toggle('active', String(btn.dataset.val) === String(STATE[key]));
+    });
+  });
+
+  // Color inputs
+  [
+    ['color-text', 'textColor', 'hex-text'],
+    ['color-bg',   'bgColor',   'hex-bg'],
+    ['color-shadow','shadowColor','hex-shadow'],
+  ].forEach(([id, key, hexId]) => {
+    const el = $(id);
+    if (el) el.value = STATE[key];
+    const hex = $(hexId);
+    if (hex) hex.textContent = STATE[key];
+  });
+
+  // Font card
+  document.querySelectorAll('.font-card').forEach(c => {
+    c.classList.toggle('active', c.dataset.family === STATE.font);
+  });
+}
+
+/* ================================================================
+   32. KEYBOARD SHORTCUTS
+================================================================ */
+document.addEventListener('keydown', e => {
+  // Ctrl+Shift+C = Copy CSS
+  if (e.ctrlKey && e.shiftKey && e.key === 'C') { e.preventDefault(); copyCSSToClipboard(); }
+  // Ctrl+Shift+R = Randomize
+  if (e.ctrlKey && e.shiftKey && e.key === 'R') { e.preventDefault(); randomize(); }
+  // Ctrl+S = Save Favorite
+  if (e.ctrlKey && e.key === 's') { e.preventDefault(); saveToFavorites(); }
+  // Escape = blur preview text
+  if (e.key === 'Escape') previewDisplay.blur();
+});
+
+/* ================================================================
+   33. INITIALIZE APPLICATION
+================================================================ */
+(function init() {
+  buildFontLibrary();
+  buildPresets();
+  buildPairings();
+  buildTypoTips();
+  buildInspiration();
+  renderFavorites();
+  renderHistory();
+  updateGradientPreview();
+  applyStyles();
+  syncControls();
+  updateCSSOutput();
+
+  // Animate on load
+  setTimeout(() => {
+    showToast('✦ Font Studio ready! Press Ctrl+Shift+R to randomize.', 'success', 3500);
+  }, 600);
+
+  // Init range fill percentages
+  document.querySelectorAll('input[type="range"]').forEach(r => {
+    const min = parseFloat(r.min), max = parseFloat(r.max), val = parseFloat(r.value);
+    r.style.setProperty('--pct', ((val - min) / (max - min)) * 100 + '%');
+  });
+})();
+</script>
+</body>
+</html>
